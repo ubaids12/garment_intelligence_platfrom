@@ -1,0 +1,25 @@
+feedback,expected_attributes
+"I can barely move my arms in this shirt.",fit
+"The waistband digs into my stomach after lunch.",fit
+"This jacket restricts my shoulders whenever I reach overhead.",fit
+"The sleeves feel too short when I stretch.",fit
+"The trousers slide down unless I tighten the belt.",fit
+"This sweater has plenty of room through the chest.",fit
+"The cloth lets air through even on humid days.",fabric
+"This material develops little balls after a few washes.",fabric
+"Rain beads up on the surface instead of soaking in.",fabric
+"The knit is feather-light and smooth to the touch.",fabric
+"This denim stays rough after every wash.",fabric
+"The fleece traps too much heat on a warm day.",fabric
+"I forget I'm wearing this dress all day.",comfort
+"After an hour, the waistband starts rubbing my skin.",comfort
+"This sweater feels cozy even on a long commute.",comfort
+"I can wear the pajamas overnight without feeling itchy.",comfort
+"The collar irritates my neck during a full workday.",comfort
+"The lining feels pleasant against my skin for hours.",comfort
+"The placement of the print makes the jacket look balanced.",design
+"The collar shape gives this blouse a dated appearance.",design
+"The shade and silhouette look polished together.",design
+"The artwork on the front makes the hoodie feel playful.",design
+"This dress has an elegant cut with no visible pattern.",design
+"The color blocking gives the shirt a sharp, modern look.",design

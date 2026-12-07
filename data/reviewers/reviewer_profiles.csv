@@ -1,0 +1,9 @@
+reviewer_id,preferred_categories,fit_preferences,fabric_preferences,previous_feedback_history,relevant_testing_experience
+P001,Jeans;Trousers,Slim,Denim;Cotton,"Tested slim jeans and denim garments; gave feedback on waistband fit, shrinkage, and comfort.",5
+P002,Jeans,Regular,Denim,"Tested jeans made from denim; reported on waistband durability and pocket placement.",4
+P003,Jeans;Trousers,Relaxed,Cotton,"Reviewed relaxed trousers and cotton fabric; shared feedback about comfort and movement.",2
+P004,Trousers,Slim,Denim,"Tested slim-fit trousers; noted denim texture, waist fit, and seam durability.",3
+P005,Jeans;Shorts,Regular;Slim,Cotton;Denim,"Completed several denim shorts and jeans wear tests, including fit and fabric reviews.",5
+P006,T-shirts;Hoodies,Oversized,Cotton;Fleece,"Reviewed oversized cotton tops and fleece hoodies; commented on fabric softness and sleeve length.",3
+P007,Dresses;Blouses,Regular,Silk;Cotton,"Tested dresses and blouses; provided feedback about drape, seams, and fabric feel.",4
+P008,Jeans;Trousers,Slim;Regular,Denim;Wool,"Tested denim jeans and wool trousers; reported fit issues after extended wear.",1

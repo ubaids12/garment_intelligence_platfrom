@@ -1,0 +1,9 @@
+participant_id,garment_id,category,feedback,rating
+P001,G101,Tshirt,The cotton fabric feels soft,5
+P002,G101,Tshirt,The sleeves are too tight,2
+P003,G102,Jeans,Comfortable around the waist,4
+P004,G102,Jeans,The fabric feels rough,2
+P005,G103,Shirt,Good fitting around shoulders,5
+P006,G103,Shirt,The shirt feels uncomfortable while sitting,2
+P007,G104,Tshirt,The material is breathable and lightweight,5
+P008,G104,Tshirt,The neckline feels too tight,3
