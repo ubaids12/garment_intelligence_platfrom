@@ -243,6 +243,32 @@ def test_upload_analytics_uses_all_rows_not_only_preview(monkeypatch):
     ) == 6
 
 
+def test_upload_5000_reviews(monkeypatch):
+    stub_semantic_pipeline(monkeypatch)
+    rows = [
+        f"Jeans,The fit is comfortable but the fabric is rough review {index}"
+        for index in range(5000)
+    ]
+    csv_content = ("category,feedback\n" + "\n".join(rows) + "\n").encode()
+
+    response = client.post(
+        "/upload",
+        files={"file": ("large_feedback.csv", csv_content, "text/csv")},
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["original_records"] == 5000
+    assert body["processed_records"] == 5000
+    assert body["analytics"]["sentiment"]["total_reviews"] == 5000
+
+    saved_reviews = client.get(
+        f"/datasets/{body['dataset_id']}/reviews?limit=1"
+    )
+    assert saved_reviews.status_code == 200
+    assert saved_reviews.json()["total_reviews"] == 5000
+
+
 def test_upload_pdf_is_rejected():
     response = client.post(
         "/upload",

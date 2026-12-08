@@ -23,5 +23,5 @@ def cluster_feedback(texts, embeddings=None, n_clusters=None):
         raise ValueError("n_clusters must be between 1 and the number of reviews - 1")
 
     model = KMeans(n_clusters=n_clusters, random_state=42, n_init=10)
-    labels = model.fit_predict(np.asarray(embeddings, dtype=float))
+    labels = model.fit_predict(np.asarray(embeddings))
     return [int(label) for label in labels]

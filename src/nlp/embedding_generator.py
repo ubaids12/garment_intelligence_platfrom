@@ -39,16 +39,17 @@ def get_embedding_model():
 
 def generate_embeddings(texts):
     if not texts:
-        return np.empty((0, 0), dtype=float)
+        return np.empty((0, 0), dtype=np.float32)
 
     model = get_embedding_model()
     try:
         embeddings = model.encode(
             texts,
+            batch_size=64,
             convert_to_numpy=True,
             normalize_embeddings=True,
             show_progress_bar=False,
         )
     except Exception as exc:
         raise EmbeddingModelError(f"Unable to generate text embeddings: {exc}") from exc
-    return np.asarray(embeddings, dtype=float)
+    return np.asarray(embeddings, dtype=np.float32)

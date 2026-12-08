@@ -1,7 +1,25 @@
 import numpy as np
 
-from src.nlp import semantic_matcher
+from src.nlp import embedding_generator, semantic_matcher
 from src.nlp.feedback_clustering import cluster_feedback
+
+
+def test_embedding_generation_uses_bounded_batches_and_float32(monkeypatch):
+    class FakeEmbeddingModel:
+        def encode(self, texts, **kwargs):
+            assert kwargs["batch_size"] == 64
+            return np.ones((len(texts), 2), dtype=np.float32)
+
+    monkeypatch.setattr(
+        embedding_generator,
+        "get_embedding_model",
+        lambda: FakeEmbeddingModel(),
+    )
+
+    embeddings = embedding_generator.generate_embeddings(["review"] * 5000)
+
+    assert embeddings.shape == (5000, 2)
+    assert embeddings.dtype == np.float32
 
 
 def test_semantic_matcher_selects_similar_attribute(monkeypatch):

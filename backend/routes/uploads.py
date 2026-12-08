@@ -1,5 +1,3 @@
-import io
-
 import pandas as pd
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from pandas.errors import EmptyDataError, ParserError
@@ -18,7 +16,7 @@ router = APIRouter(tags=["datasets"])
 
 
 @router.post("/upload", response_model=UploadResponse)
-async def upload_csv(
+def upload_csv(
     file: UploadFile = File(...),
     session: Session = Depends(get_db),
 ):
@@ -28,12 +26,13 @@ async def upload_csv(
             detail="Please upload a CSV file",
         )
 
-    content = await file.read()
-    if not content:
+    file.file.seek(0, 2)
+    if file.file.tell() == 0:
         raise HTTPException(status_code=400, detail="Uploaded file is empty")
+    file.file.seek(0)
 
     try:
-        dataframe = pd.read_csv(io.BytesIO(content))
+        dataframe = pd.read_csv(file.file)
     except EmptyDataError as exc:
         raise HTTPException(status_code=400, detail="CSV file is empty") from exc
     except ParserError as exc:
