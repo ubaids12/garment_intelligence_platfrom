@@ -34,7 +34,9 @@ export function UploadPage() {
     const body = new FormData()
     body.append('file', file)
     try {
-      const response = await api.post<UploadResponse>('/upload', body)
+      const response = await api.post<UploadResponse>('/upload', body, {
+        timeout: 10 * 60 * 1000,
+      })
       setResult(response.data)
     } catch (requestError) {
       setError(getApiErrorMessage(requestError))
@@ -142,7 +144,7 @@ export function UploadPage() {
               </div>
               {uploading ? (
                 <p className="upload-processing-note">
-                  Semantic analysis can take a little while for larger files. Keep this page open.
+                  Larger files can take several minutes to analyze. Keep this page open.
                 </p>
               ) : null}
             </>

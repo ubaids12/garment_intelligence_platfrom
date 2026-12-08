@@ -21,7 +21,7 @@ export function getApiErrorMessage(error: unknown): string {
       if (messages.length) return messages.join(' ')
     }
     if (error.code === 'ECONNABORTED') {
-      return 'The request took too long. Please try again.'
+      return 'Analysis exceeded the request time limit. Check your datasets before retrying, as the upload may still finish.'
     }
     if (error.message === 'Network Error') {
       return 'Could not reach the API. Check that the backend is running and the API URL is configured.'
